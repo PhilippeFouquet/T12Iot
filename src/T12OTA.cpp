@@ -61,6 +61,8 @@ T12ReleaseInfo T12OTA::checkUpdate(const String &owner,
     apiUrl += repo;
     apiUrl += "/releases/latest";
 
+    Serial.println("Fetching: " + apiUrl);
+
     if (!http.begin(client, apiUrl))
     {
         info.errorMessage = "HTTP begin failed";
@@ -73,8 +75,55 @@ T12ReleaseInfo T12OTA::checkUpdate(const String &owner,
     int httpCode = http.GET();
     if (httpCode != HTTP_CODE_OK)
     {
-        info.errorMessage = "GitHub API HTTP " + String(httpCode);
         http.end();
+
+        if (httpCode == HTTP_CODE_NOT_FOUND)
+        {
+            // Distinguish between a valid public repo with 0 releases vs. a missing/private repo
+            String repoUrl = "https";
+            repoUrl += "://";
+            repoUrl += "api.";
+            repoUrl += "github.com";
+            repoUrl += "/repos/";
+            repoUrl += owner;
+            repoUrl += "/";
+            repoUrl += repo;
+
+            HTTPClient repoHttp;
+            repoHttp.setTimeout(10000);
+            if (repoHttp.begin(client, repoUrl))
+            {
+                repoHttp.addHeader("User-Agent", "T12Iot-Core2-OTA");
+                repoHttp.addHeader("Accept", "application/vnd.github+json");
+                int repoCode = repoHttp.GET();
+                repoHttp.end();
+
+                if (repoCode == HTTP_CODE_OK)
+                {
+                    info.errorMessage = "No releases published yet";
+                }
+                else
+                {
+                    info.errorMessage = "Repo not found or private";
+                }
+            }
+            else
+            {
+                info.errorMessage = "No published release found";
+            }
+        }
+        else if (httpCode == 403 || httpCode == 429)
+        {
+            info.errorMessage = "GitHub API rate limit exceeded";
+        }
+        else if (httpCode < 0)
+        {
+            info.errorMessage = "Network/TLS error (" + String(httpCode) + ")";
+        }
+        else
+        {
+            info.errorMessage = "GitHub API error (HTTP " + String(httpCode) + ")";
+        }
         return info;
     }
 

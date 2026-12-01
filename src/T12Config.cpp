@@ -133,7 +133,7 @@ bool T12Config::begin(const char *sdPath)
     seedDefaults();
     saveToNVS();
 
-    // Auto-generate a template /config.json on SD card if none exists yet
+    // Auto-generate a template config.json on SD card if none exists yet
     if (!SD.exists(sdPath))
     {
         save(sdPath);

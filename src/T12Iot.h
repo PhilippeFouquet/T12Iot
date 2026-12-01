@@ -30,7 +30,7 @@ public:
         bool sdOk = storage.begin();
         Serial.printf("[SD] Mounted: %s\n", sdOk ? "YES" : "NO");
 
-        bool cfgOk = config.begin("/config.json");
+        bool cfgOk = config.begin("/admin/config.json");
         Serial.printf("[CFG] Loaded: %s\n", cfgOk ? "YES" : "NO (using defaults)");
         config.dumpToSerial();
 
@@ -40,7 +40,7 @@ public:
 
         if (ssid.isEmpty())
         {
-            Serial.println("[NET] Wi-Fi skipped: network.ssid is empty in /config.json");
+            Serial.println("[NET] Wi-Fi skipped: network.ssid is empty in /admin/config.json");
         }
         else
         {
