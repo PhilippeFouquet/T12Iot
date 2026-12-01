@@ -6,6 +6,10 @@
 #include "T12OTA.h"
 #include "T12Storage.h"
 
+#ifndef T12IOT_VERSION
+#define T12IOT_VERSION "0.0.0"
+#endif
+
 class T12App
 {
 public:
@@ -90,6 +94,8 @@ public:
 
     const String &appName() const { return _appName; }
     const String &version() const { return _version; }
+
+    String libVersion() const { return String(T12IOT_VERSION); }
 
 private:
     String _appName;
