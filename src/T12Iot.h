@@ -1,7 +1,6 @@
 #pragma once
 #include <M5Unified.h>
 #include "T12Config.h"
-#include "T12M5UI.h"
 #include "T12Net.h"
 #include "T12OTA.h"
 #include "T12Storage.h"
@@ -16,7 +15,6 @@ public:
     T12Storage storage;
     T12Config config;
     T12Net net;
-    T12M5UI ui;
 
     void begin(const String &appName, const String &firmwareVersion)
     {
@@ -53,15 +51,6 @@ public:
         }
         else
         {
-            M5.Display.fillScreen(TFT_BLACK);
-            M5.Display.setTextColor(TFT_CYAN, TFT_BLACK);
-            M5.Display.setTextSize(2);
-            M5.Display.setCursor(16, 90);
-            M5.Display.println("Connecting Wi-Fi...");
-            M5.Display.setTextSize(1);
-            M5.Display.setCursor(16, 120);
-            M5.Display.println(ssid);
-
             Serial.printf("[NET] Connecting to '%s'...\n", ssid.c_str());
             if (net.begin(ssid, pass, tz))
             {
@@ -89,7 +78,6 @@ public:
     {
         M5.update();
         net.update();
-        ui.update(*this);
     }
 
     const String &appName() const { return _appName; }
