@@ -148,6 +148,10 @@ T12TitleScreen::T12TitleScreen(const String &appName, const String &version, con
 
 void T12TitleScreen::onDraw(T12App &app, M5GFX &lcd)
 {
+    if (_version.startsWith("v") || _version.startsWith("V"))
+    {
+        _version.remove(0, 1);
+    }
     lcd.fillRect(0, CONTENT_Y, lcd.width(), CONTENT_H, TFT_BLACK);
 
     lcd.setTextDatum(MC_DATUM);

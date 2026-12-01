@@ -19,6 +19,11 @@ public:
         _appName = appName;
         _version = firmwareVersion;
 
+        if (_version.startsWith("v") || _version.startsWith("V"))
+        {
+            _version.remove(0, 1);
+        }
+
         auto cfg = M5.config();
         M5.begin(cfg);
         Serial.begin(115200);
