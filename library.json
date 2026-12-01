@@ -1,0 +1,11 @@
+{
+    "name": "T12Iot",
+    "version": "1.0.0",
+    "description": "Reusable IoT framework for M5Stack Core2 (SD Config, Logging, Wi-Fi/RTC, GitHub OTA, Templated Touch UI)",
+    "frameworks": "arduino",
+    "platforms": "espressif32",
+    "dependencies": {
+        "m5stack/M5Unified": "^0.2.5",
+        "bblanchon/ArduinoJson": "^7.3.0"
+    }
+}

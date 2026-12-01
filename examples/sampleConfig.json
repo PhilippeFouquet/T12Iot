@@ -1,0 +1,22 @@
+{
+    "network": {
+        "ssid": "MyHomeWiFi",
+        "password": "MyPassword",
+        "timezone": "AEST-10AEDT,M10.1.0,M4.1.0/3"
+    },
+    "ota": {
+        "owner": "PhilippeFouquet",
+        "repo": "m5stack-core2-ota",
+        "asset": "firmware.bin",
+        "auto_check": true
+    },
+    "system": {
+        "device_name": "Core2-Node-01",
+        "logging_enabled": true,
+        "log_level": "INFO"
+    },
+    "sensors": {
+        "sample_interval_sec": 10,
+        "temp_offset": -0.5
+    }
+}
